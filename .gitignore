@@ -1,0 +1,19 @@
+# Node modules
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Base de données SQLite (si tu ne veux pas la version locale dans Git)
+data.db
+
+# Environnement (si tu ajoutes un fichier .env plus tard)
+.env
+package-lock*
+package.json

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Bouton magique</title>
+    <style>
+        #phrase { font-size: 24px; margin-top: 20px; }
+        button { padding: 10px 20px; font-size: 20px; }
+    </style>
+</head>
+<body>
+    <button id="magicButton">Clique-moi !</button>
+    <div id="phrase">Phrase initiale</div>
+    <div id="count">Compteur : 0</div>
+
+    <script>
+        const button = document.getElementById("magicButton");
+        const phrase = document.getElementById("phrase");
+        const countDiv = document.getElementById("count");
+        const colors = ["red","blue","green","orange","purple"];
+        let colorIndex = 0;
+
+        button.addEventListener("click", async () => {
+            const res = await fetch("/increment", {method:"POST"});
+            const data = await res.json();
+            countDiv.textContent = "Compteur : " + data.count;
+            phrase.textContent = "Phrase magique !";
+            phrase.style.color = colors[colorIndex];
+            colorIndex = (colorIndex + 1) % colors.length;
+        });
+
+        fetch("/compteur").then(r=>r.json()).then(data=>{
+            countDiv.textContent = "Compteur : " + data.count;
+        });
+    </script>
+</body>
+</html>
